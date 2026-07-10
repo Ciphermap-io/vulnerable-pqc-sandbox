@@ -1,0 +1,29 @@
+{
+  "findings_count": 24,
+  "findings": [
+    "crypto_utils.py:2:Quantum Vulnerable Architecture (PQC Upgrade Required)",
+    "crypto_utils.py:12:Quantum Vulnerable Architecture (PQC Upgrade Required)",
+    "go.mod:6:Outdated/Insecure Package",
+    "main.go:4:Weak Algorithm",
+    "main.go:5:Quantum Vulnerable Architecture (PQC Upgrade Required)",
+    "main.go:7:Weak Algorithm",
+    "main.go:7:Weak Algorithm",
+    "main.go:22:Weak Algorithm",
+    "main.go:23:Weak Algorithm",
+    "main.go:16:Weak Algorithm",
+    "main.go:18:Weak Algorithm",
+    "main.go:4:Weak Algorithm",
+    "package.json:0:Outdated/Insecure Package",
+    "package.json:0:Outdated/Insecure Package",
+    "requirements.txt:1:Outdated/Insecure Package",
+    "requirements.txt:2:Outdated/Insecure Package",
+    "server.js:10:Weak Algorithm",
+    "server.js:20:Quantum Vulnerable Architecture (PQC Upgrade Required)",
+    "server.js:21:Quantum Vulnerable Architecture (PQC Upgrade Required)",
+    "server.js:4:Weak Algorithm",
+    "server.js:5:Weak Algorithm",
+    "server.js:6:Weak Algorithm",
+    "server.js:1:Weak Algorithm",
+    "server.js:21:Legacy Cryptography"
+  ]
+}
