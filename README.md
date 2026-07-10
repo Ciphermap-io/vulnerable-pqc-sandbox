@@ -38,11 +38,23 @@ ciphermap scan . --patch-hybrid
 Export an unmodifiable, CISO-ready PDF/HTML compliance assessment report detailing your migration milestones:
 ```bash
 # If installed to PATH:
-ciphermap scan . --pdf-report=readiness.pdf
+ciphermap scan . --pdf-report=readiness.html
 
 # If installed to current folder:
-./ciphermap scan . --pdf-report=readiness.pdf
+./ciphermap scan . --pdf-report=readiness.html
 ```
+*To view the report, double-click the generated `readiness.html` file to open it in any web browser.*
+
+### 5. Export JSON Reports
+Export findings in structured JSON format to integrate with CI/CD tools or custom pipelines:
+```bash
+# If installed to PATH:
+ciphermap scan . --format json --output report.json
+
+# If installed to current folder:
+./ciphermap scan . --format json --output report.json
+```
+*To view the JSON content, run `cat report.json` in your terminal or open it in your code editor.*
 
 ---
 
