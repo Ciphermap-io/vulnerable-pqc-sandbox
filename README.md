@@ -17,19 +17,31 @@ curl -sSf https://www.ciphermap.io/install.sh | sh
 ### 2. Run a Compliance Scan
 Scan this directory using the strict **CNSA 2.0** compliance target. The scanner will trace abstract syntax tree (AST) dependencies in Go, JavaScript/TypeScript, and Python:
 ```bash
+# If installed to PATH:
 ciphermap scan . --target=cnsa-2.0
+
+# If installed to current folder:
+./ciphermap scan . --target=cnsa-2.0
 ```
 
 ### 3. Generate a Combined Hybrid Patch
 Generate post-quantum secure hybrid patches (nesting classical ECDH parameters inside lattice-based ML-KEM encapsulation keys) automatically:
 ```bash
+# If installed to PATH:
 ciphermap scan . --patch-hybrid
+
+# If installed to current folder:
+./ciphermap scan . --patch-hybrid
 ```
 
 ### 4. Export an Audit Readiness Report
 Export an unmodifiable, CISO-ready PDF/HTML compliance assessment report detailing your migration milestones:
 ```bash
+# If installed to PATH:
 ciphermap scan . --pdf-report=readiness.pdf
+
+# If installed to current folder:
+./ciphermap scan . --pdf-report=readiness.pdf
 ```
 
 ---
