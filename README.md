@@ -1,99 +1,55 @@
-# 🧪 CipherMap Post-Quantum Cryptography Audit Sandbox
+# CipherMap Post-Quantum Cryptography Audit Sandbox (`v1.0.6`)
 
-Welcome to the official **CipherMap** evaluation sandbox. This repository contains deliberate cryptographic vulnerabilities designed to teach you how to audit and remediate software systems for **CNSA 2.0 (Commercial National Security Algorithm Suite)** and **FIPS 140-3** compliance.
+[![CipherMap Zero-Egress PQC Discovery & SARIF Upload](https://github.com/Ciphermap-io/vulnerable-pqc-sandbox/actions/workflows/ciphermap-pqc-scan.yml/badge.svg)](https://github.com/Ciphermap-io/vulnerable-pqc-sandbox/actions/workflows/ciphermap-pqc-scan.yml)
+[![Public Repo PQC Scorecard](https://www.ciphermap.io/scan/badge/github/Ciphermap-io/vulnerable-pqc-sandbox)](https://www.ciphermap.io/scan/github/Ciphermap-io/vulnerable-pqc-sandbox)
 
-Normally, advanced auditing features (compliance targets, automated hybrid patching, and PDF generation) require a commercial **Auditor** or **Enterprise** license key. However, this repository is whitelisted to allow **free, offline evaluation of all premium features**.
-
----
-
-## ⚡ Quick Start
-
-### 1. Download & Install the CLI
-Download and install the CipherMap CLI on your local development machine:
-```bash
-curl -sSf https://www.ciphermap.io/install.sh | sh
-```
-
-### 2. Run a Compliance Scan
-Scan this directory using the strict **CNSA 2.0** compliance target. The scanner will trace abstract syntax tree (AST) dependencies in Go, JavaScript/TypeScript, and Python:
-```bash
-# If installed to PATH:
-ciphermap scan . --target=cnsa-2.0
-
-# If installed to current folder:
-./ciphermap scan . --target=cnsa-2.0
-```
-
-### 3. Generate a Combined Hybrid Patch
-Generate post-quantum secure hybrid patches (nesting classical ECDH parameters inside lattice-based ML-KEM encapsulation keys) automatically:
-```bash
-# If installed to PATH:
-ciphermap scan . --patch-hybrid
-
-# If installed to current folder:
-./ciphermap scan . --patch-hybrid
-```
-
-### 4. Export an Audit Readiness Report
-Export an unmodifiable, CISO-ready PDF/HTML compliance assessment report detailing your migration milestones:
-```bash
-# If installed to PATH:
-ciphermap scan . --pdf-report=readiness.html
-
-# If installed to current folder:
-./ciphermap scan . --pdf-report=readiness.html
-```
-*To view the report, double-click the generated `readiness.html` file to open it in any web browser.*
-
-### 5. Export JSON Reports
-Export findings in structured JSON format to integrate with CI/CD tools or custom pipelines:
-```bash
-# If installed to PATH:
-ciphermap scan . --format json --output report.json
-
-# If installed to current folder:
-./ciphermap scan . --format json --output report.json
-```
-*To view the JSON content, run `cat report.json` in your terminal or open it in your code editor.*
+Welcome to the official **CipherMap** evaluation sandbox (`v1.0.6`). This synthetic multi-language repository contains intentional classical and post-quantum cryptography vulnerabilities across **Go**, **JavaScript/Node.js**, and **Python** so security and platform engineering teams can verify **NSA CNSA 2.0**, **NIST FIPS 203/204/205**, **CycloneDX 1.7 (ECMA-424) CBOM**, and **GitHub Code Scanning SARIF 2.1.0** workflows with **zero source-code egress**.
 
 ---
 
-## 📚 What You Will Learn (Vulnerabilities Included)
+## Quick Start (`CipherMap v1.0.6`)
 
-This sandbox demonstrates five critical compliance checks implemented by the scanning engine:
+### 1. Download the Signed Native CLI (or Run Keyless in GitHub Actions)
+- **Local Workstation (`macOS` Apple Notarized / `Windows` Microsoft Authenticode / `Linux`):** Download the offline evaluation bundle at **[ciphermap.io/eval-pack](https://www.ciphermap.io/eval-pack)**.
+- **Zero-Install Browser Scorecard:** Inspect this repository's live PQC readiness scorecard at **[ciphermap.io/scan/github/Ciphermap-io/vulnerable-pqc-sandbox](https://www.ciphermap.io/scan/github/Ciphermap-io/vulnerable-pqc-sandbox)**.
+- **Keyless GitHub Actions (`0` Secrets):** Inspect [`.github/workflows/ciphermap-pqc-scan.yml`](.github/workflows/ciphermap-pqc-scan.yml) using `Ciphermap-io/ciphermap-action@v1` with GitHub OIDC (`id-token: write`).
 
-1. **Stateful Hash-Based Signatures (LMS/XMSS)**
-   * *Where:* `main.go`
-   * *Rule:* CNSA 2.0 permits single-tree signatures (LMS/XMSS) but strictly **excludes multi-tree variants (XMSS^MT)** for general software updates. The scanner flags `XMSS-MT_SHA2-10d_256`.
-2. **SHA-3 & SLH-DSA Exclusions**
-   * *Where:* `server.js`
-   * *Rule:* While standardized by NIST, CNSA 2.0 excludes SHA-3 and SLH-DSA for software update signing. The linter flags imports of `sha3` and `slh-dsa-wasm`.
-3. **Weak Entropy Seeding (NIST SP 800-90A)**
-   * *Where:* `main.go`
-   * *Rule:* Cryptographic key seeds must be sourced from secure DRBG sources. Seeding key generators via `math/rand` and timestamps triggers a CRITICAL audit block.
-4. **FIPS 140-2 Historical Sunset**
-   * *Where:* `server.js` and `crypto_utils.py`
-   * *Rule:* All legacy FIPS 140-2 cryptographic module validations sunset in **September 2026**. Modulus sizes <= 2048-bit RSA keys are flagged.
-5. **Drift Detection Gating**
-   * *Where:* `.ciphermap.lock`
-   * *Rule:* The scanner enforces strict cryptographic drift checks in CI/CD. If new cryptographic vulnerabilities are introduced, the build exits non-zero.
+### 2. Run Offline Multi-Language PQC Discovery (Free)
+```bash
+ciphermap preflight . --offline --no-telemetry
+ciphermap scan . --offline --no-telemetry
+ciphermap scan . --format sarif -o ciphermap.sarif --offline --no-telemetry
+```
 
----
+### 3. Preview Deterministic Remediation & Interactive Paid-Feature Sandbox (Free)
+```bash
+ciphermap fix . --dry-run --offline --no-telemetry
+ciphermap demo
+```
 
-## 🔒 Security & Anti-Manipulation Boundaries
-
-To prevent licensing system bypasses on proprietary codebases, the local sandbox trial bypass checks:
-1. **Repository Name:** The folder base name must be `vulnerable-sandbox`, `vulnerable-pqc-sandbox`, or `demo-workspace`.
-2. **File Count:** The folder must contain **fewer than 15 source code files**.
-3. **Repository Origin:** The local `.git/config` remote origin URL must point to `github.com/Ciphermap-io/vulnerable-pqc-sandbox`.
-4. **Integrity Lock:** The configuration parameters inside `package.json`, `requirements.txt`, `go.mod`, and `crypto_utils.py` must match their exact unmodified signatures and file sizes.
-
-Altering configuration templates or importing foreign project modules will automatically lock the premium capabilities.
+### 4. Export Signed CycloneDX 1.7 CBOM, Interactive HTML Explorer & 16-Mandate Crosswalk (7-Day Pro Trial / Tier A+)
+After activating a 7-day corporate trial or commercial license (`ciphermap auth "<YOUR_KEY>"`):
+```bash
+ciphermap scan . --target cnsa-2.0 --offline --no-telemetry
+ciphermap cbom . --spec-version 1.7 --html cbom-explorer.html -o cbom-1.7.cdx.json --offline --no-telemetry
+ciphermap cbom --verify cbom-1.7.cdx.json --offline --no-telemetry
+ciphermap report . --framework crosswalk -o readiness-crosswalk.json --offline --no-telemetry
+```
 
 ---
 
-## 🚀 Going to Production
+## Intentional Cryptographic Findings Included
 
-To scan your company's private codebases, audit developer seats, and enforce compliance gating, purchase a license key:
+1. **Multi-Tree Stateful Hash Signatures (`XMSS^MT` — `main.go`):** CNSA 2.0 permits single-tree stateful LMS/XMSS firmware verification under strict state controls while flagging general-purpose multi-tree misuse.
+2. **Weak Non-Cryptographic PRNG Seeding (`math/rand` — `main.go`):** Seeding cryptographic material from non-CSPRNG `math/rand` violates NIST SP 800-90A.
+3. **Deprecated Classical Asymmetric & Legacy Hash Primitives (`server.js`, `crypto_utils.py`):** RSA-2048 (`<= 2048`-bit modulus sunset) and classical primitives vulnerable to Shor's algorithm under CNSA 2.0 / NIST IR 8547.
+4. **Continuous Cryptographic Drift Baseline (`.ciphermap.lock`):** Demonstrates CI regression gating (`ciphermap report . --baseline ...`).
 
-👉 **[Upgrade & Get License Key](https://www.ciphermap.io/pricing)**
+---
+
+## Next Steps
+
+- **Download Signed Offline CLI & Claim 7-Day Corporate Trial:** [https://www.ciphermap.io/eval-pack](https://www.ciphermap.io/eval-pack)
+- **GitHub Marketplace Action (`Ciphermap-io/ciphermap-action`):** [https://github.com/marketplace/actions/ciphermap-pqc-cbom-scan](https://github.com/marketplace/actions/ciphermap-pqc-cbom-scan)
+- **Local 11-Tool MCP Server (`Ciphermap-io/ciphermap-mcp`):** [https://github.com/Ciphermap-io/ciphermap-mcp](https://github.com/Ciphermap-io/ciphermap-mcp)
+- **Enterprise Licensing & Pricing:** [https://www.ciphermap.io/pricing](https://www.ciphermap.io/pricing)
