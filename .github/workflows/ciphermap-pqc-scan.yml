@@ -17,16 +17,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout vulnerable-pqc-sandbox
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Run CipherMap PQC Scan & Upload SARIF to GitHub Code Scanning
+        id: pqc
         uses: Ciphermap-io/ciphermap-action@v1
         with:
-          cli-version: "v1.0.7"
-          installer-sha256: "ee84932689d074d692a3aaec1352d7a3069f35c0d11c3b1c88cb6862fd0938cf"
           fail-on: none
           sarif-file: ciphermap-sandbox.sarif
           upload-sarif: "true"
+          annotate-pr: "true"
+
+      - name: Verify Action Outputs
+        run: |
+          echo "Grade=${{ steps.pqc.outputs.grade }} Risk=${{ steps.pqc.outputs.risk-density }} Total=${{ steps.pqc.outputs.findings-total }}"
+          test -n "${{ steps.pqc.outputs.grade }}"
+          test "${{ steps.pqc.outputs.findings-total }}" -gt 0
 
       - name: Upload SARIF Evidence Artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
