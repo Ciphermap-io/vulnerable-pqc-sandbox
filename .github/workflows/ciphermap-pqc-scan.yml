@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   pqc-audit:
-    name: CipherMap v1.0.6 Zero-Egress PQC Scan (Keyless OIDC)
+    name: CipherMap v1.0.7 Zero-Egress PQC Scan (Keyless OIDC)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout vulnerable-pqc-sandbox
@@ -22,6 +22,8 @@ jobs:
       - name: Run CipherMap PQC Scan & Upload SARIF to GitHub Code Scanning
         uses: Ciphermap-io/ciphermap-action@v1
         with:
+          cli-version: "v1.0.7"
+          installer-sha256: "ee84932689d074d692a3aaec1352d7a3069f35c0d11c3b1c88cb6862fd0938cf"
           fail-on: none
           sarif-file: ciphermap-sandbox.sarif
           upload-sarif: "true"
